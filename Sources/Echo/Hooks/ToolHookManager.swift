@@ -28,14 +28,18 @@ final class ToolHookManager {
 
     static let tools: [TerminalTool] = [
         TerminalTool(id: "qoder",
-                     displayName: "Qoder CLI",
+                     displayName: "Qoder CLI CN",
                      settingsPath: "~/.qoder-cn/settings.json",
-                     enabledDefaultsKey: "Echo.hook.qoder.enabled")
+                     enabledDefaultsKey: "Echo.hook.qoder.enabled"),
+        TerminalTool(id: "qoder-intl",
+                     displayName: "Qoder CLI",
+                     settingsPath: "~/.qoder/settings.json",
+                     enabledDefaultsKey: "Echo.hook.qoder-intl.enabled")
     ]
 
     static func isEnabled(_ tool: TerminalTool) -> Bool {
         UserDefaults.standard.object(forKey: tool.enabledDefaultsKey) == nil
-            ? (tool.id == "qoder")
+            ? true
             : UserDefaults.standard.bool(forKey: tool.enabledDefaultsKey)
     }
 

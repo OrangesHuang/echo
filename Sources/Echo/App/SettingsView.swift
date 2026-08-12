@@ -86,19 +86,20 @@ struct SettingsView: View {
     private var toolsSection: some View {
         GroupBox(label: Label("Terminal Tools", systemImage: "terminal")) {
             VStack(alignment: .leading, spacing: 8) {
-                let tool = ToolHookManager.tools[0]
-                HStack {
-                    Toggle(tool.displayName, isOn: Binding(
-                        get: { ToolHookManager.isEnabled(tool) },
-                        set: { ToolHookManager.setEnabled(tool, $0) }
-                    ))
-                    .toggleStyle(.switch)
+                ForEach(ToolHookManager.tools, id: \.id) { tool in
+                    HStack {
+                        Toggle(tool.displayName, isOn: Binding(
+                            get: { ToolHookManager.isEnabled(tool) },
+                            set: { ToolHookManager.setEnabled(tool, $0) }
+                        ))
+                        .toggleStyle(.switch)
 
-                    Spacer()
+                        Spacer()
 
-                    Text(ToolHookManager.hooksInstalled(for: tool) ? "Installed" : "Not installed")
-                        .font(.caption)
-                        .foregroundColor(ToolHookManager.hooksInstalled(for: tool) ? .green : .secondary)
+                        Text(ToolHookManager.hooksInstalled(for: tool) ? "Installed" : "Not installed")
+                            .font(.caption)
+                            .foregroundColor(ToolHookManager.hooksInstalled(for: tool) ? .green : .secondary)
+                    }
                 }
             }
             .padding(.vertical, 4)
@@ -108,10 +109,11 @@ struct SettingsView: View {
     private var statusSection: some View {
         GroupBox(label: Label("Status", systemImage: "info.circle")) {
             VStack(alignment: .leading, spacing: 6) {
-                let tool = ToolHookManager.tools[0]
-                statusRow("Hook Registration",
-                          ToolHookManager.hooksInstalled(for: tool) ? "Active" : "Inactive",
-                          color: ToolHookManager.hooksInstalled(for: tool) ? .green : .red)
+                ForEach(ToolHookManager.tools, id: \.id) { tool in
+                    statusRow("\(tool.displayName) Hook",
+                              ToolHookManager.hooksInstalled(for: tool) ? "Active" : "Inactive",
+                              color: ToolHookManager.hooksInstalled(for: tool) ? .green : .red)
+                }
 
                 let socketExists = FileManager.default.fileExists(atPath: HookProtocol.socketPath)
                 statusRow("Socket", socketExists ? "Listening" : "Not listening",
