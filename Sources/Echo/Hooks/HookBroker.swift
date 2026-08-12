@@ -10,11 +10,11 @@ final class HookBroker: ObservableObject {
     private let queue = DispatchQueue(label: "com.echo.hookbroker", qos: .userInitiated)
 
     func start() {
-        queue.async { [weak self] in self?._start() }
+        _start()
     }
 
     func stop() {
-        queue.async { [weak self] in self?._stop() }
+        _stop()
     }
 
     private func _start() {

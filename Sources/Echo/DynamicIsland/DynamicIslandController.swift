@@ -20,29 +20,25 @@ final class DynamicIslandController {
     }
 
     func start() {
-        DispatchQueue.main.async {
-            DynamicIslandPreferences.isEnabled = true
-            self.showWindow()
-            self.observeScreenChanges()
-            HookBroker.shared.start()
-            ToolHookManager.installHooksForEnabledTools()
-        }
+        DynamicIslandPreferences.isEnabled = true
+        showWindow()
+        observeScreenChanges()
+        HookBroker.shared.start()
+        ToolHookManager.installHooksForEnabledTools()
     }
 
     func stop() {
-        DispatchQueue.main.async {
-            DynamicIslandPreferences.isEnabled = false
-            ToolHookManager.uninstallAllTools()
-            HookBroker.shared.stop()
-            self.window?.stopMousePassthrough()
-            self.window?.orderOut(nil)
-            self.window = nil
-            self.isHovering = false
-            IslandInteractionState.shared.isHovering = false
-            if let obs = self.screenObserver {
-                NotificationCenter.default.removeObserver(obs)
-                self.screenObserver = nil
-            }
+        DynamicIslandPreferences.isEnabled = false
+        ToolHookManager.uninstallAllTools()
+        HookBroker.shared.stop()
+        window?.stopMousePassthrough()
+        window?.orderOut(nil)
+        window = nil
+        isHovering = false
+        IslandInteractionState.shared.isHovering = false
+        if let obs = screenObserver {
+            NotificationCenter.default.removeObserver(obs)
+            screenObserver = nil
         }
     }
 
